@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b45"><link rel="manifest" href="manifest.json">
+<title>खल हिसाब</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">📒 <span>खल हिसाब</span></div><span id="syncStatus" class="status">ऑफलाइन रिकॉर्ड</span></header>
+<main>
+<section class="summary">
+ <div><small>कुल खल आई</small><strong id="totalBought">₹0</strong></div>
+ <div><small>कुल पैसे वापस दिए</small><strong id="totalPaid">₹0</strong></div>
+ <div class="balance"><small>बाकी रकम</small><strong id="balance">₹0</strong></div>
+</section>
+<section class="panel">
+<h2>नया हिसाब जोड़ें</h2>
+<div class="switch"><button id="buyTab" class="active">खल लाया</button><button id="payTab">पैसे वापस दिए</button></div>
+<form id="entryForm">
+<label>तारीख<input id="date" type="date" required></label>
+<label>रुपये कितने?<input id="amount" type="number" min="1" step="0.01" placeholder="जैसे 5000" required></label>
+<label>किससे / किसको?<input id="person" placeholder="नाम लिखें"></label>
+<label>विवरण<input id="note" placeholder="जैसे 10 बोरी खल"></label>
+<button class="primary" type="submit">＋ हिसाब जोड़ें</button>
+</form>
+</section>
+<section class="panel">
+<div class="listhead"><h2>हिसाब का रिकॉर्ड</h2><button id="exportBtn" class="small">CSV डाउनलोड</button></div>
+<div id="entries" class="entries"><p class="muted">अभी कोई हिसाब नहीं जोड़ा गया।</p></div>
+</section>
+<section class="panel">
+<h2>ऑनलाइन बैकअप</h2>
+<p class="muted">अपने Firebase प्रोजेक्ट की जानकारी एक बार भरें। फिर Google से लॉगिन करके रिकॉर्ड क्लाउड में सेव और सिंक होंगे।</p>
+<div id="authArea">
+<label>Firebase API Key<input id="apiKey" placeholder="AIza..."></label>
+<label>Auth Domain<input id="authDomain" placeholder="your-project.firebaseapp.com"></label>
+<label>Project ID<input id="projectId" placeholder="your-project-id"></label>
+<label>App ID<input id="appId" placeholder="1:...:web:..."></label>
+<button id="saveConfig" class="primary">सेटिंग सेव करें</button>
+<button id="loginBtn" class="secondary">Google से लॉगिन / सिंक</button>
+<button id="logoutBtn" class="secondary" hidden>लॉगआउट</button>
+<p id="authMsg" class="muted"></p>
+</div>
+</section>
+</main>
+<footer>आपका हिसाब आपके Google लॉगिन से जुड़े क्लाउड खाते में सेव होगा। CSV डाउनलोड से अलग बैकअप भी रख सकते हैं।</footer>
+<script type="module" src="app.js"></script>
+</body></html>
